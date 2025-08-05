@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Document Portal - School</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #e8eef7;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+    .sidebar {
+      background: linear-gradient(180deg, #205090 0%, #4876b5 100%);
+      color: #fff;
+      width: 250px;
+      min-width: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.07);
+      padding-top: 0;
+    }
+    .logo-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 10px 10px 10px;
+    }
+    .logo-area img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 7px #19305a55;
+      background: #fff;
+    }
+    .school-name {
+      margin-top: 12px;
+      font-size: 1.18em;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .sidebar hr {
+      border: none;
+      border-top: 1.5px solid #fff4;
+      margin: 22px 0 18px 0;
+    }
+    .menu-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      text-align: left;
+      padding: 15px 35px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.18s;
+      outline: none;
+      border-left: 4px solid transparent;
+      margin-bottom: 1px;
+    }
+    .menu-btn:hover, .menu-btn.active {
+      background: #32558a;
+      border-left: 4px solid #ffdc52;
+    }
+    .main-content {
+      flex: 1;
+      background: #f4f6fa;
+      padding: 40px 30px;
+      overflow-y: auto;
+      box-shadow: -2px 0 8px rgba(0,0,0,0.06);
+    }
+    section { display: none; }
+    section.active { display: block; }
+    h1, h2 {
+      color: #2b4566;
+      margin-top: 0;
+    }
+    form input, form textarea, form select, form button {
+      margin-top: 10px;
+      display: block;
+      width: 100%;
+      padding: 7px;
+      font-size: 1em;
+      border-radius: 5px;
+      border: 1px solid #bdd1e6;
+      box-sizing: border-box;
+    }
+    form textarea { min-height: 70px; }
+    form button {
+      background: #205089;
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      width: auto;
+      border-radius: 4px;
+      padding: 8px 36px;
+      margin-top: 16px;
+      transition: background 0.18s;
+    }
+    form button:hover { background: #ffdc52; color: #204087; }
+    .memo { border-bottom: 1px solid #bdd1e6; padding: 7px 0; margin-bottom: 4px; }
+    .memo:last-child { border-bottom: none; }
+    .form-switcher button {
+      background: #e8eef7;
+      color: #2090;
+      border: 1.5px solid #2090;
+      padding: 7px 16px;
+      margin-right: 10px;
+      border-radius: 5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .form-switcher button.active, .form-switcher button:hover {
+      background: #204080;
+      color: #fff;
+    }
+    @media (max-width: 700px) {
+      .container { flex-direction: column; }
+      .sidebar { flex-direction: row; width: 100vw; min-width: 0; }
+      .logo-area { display: none; }
+      .menu-btn { flex: 1; padding: 14px 7px; text-align: center; font-size: 0.95em; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <nav class="sidebar">
+    <div class="logo-area">
+      <!-- Replace the logo src with your school's logo URL -->
+      <img src="https://static.wixstatic.com/media/fee09b_689c78aa9a744a3383d932ff86a22a58~mv2.png/v1/fill/w_600,h_256,al_c,lg_1,q_85,enc_avif,quality_auto/fee09b_689c78aa9a744a3383d932ff86a22a58~mv2.png" alt="Delta School Logo" />
+      <div class="school-name">Delta Schools</div>
+    </div>
+    <hr>
+    <button class="menu-btn active" onclick="showSection('home', this)">Home</button>
+    <button class="menu-btn" onclick="showSection('upload', this)">Upload Documents</button>
+    <button class="menu-btn" onclick="showSection('approvals', this)">Approvals</button>
+    <button class="menu-btn" onclick="showSection('memos', this)">Memo Board</button>
+    <button class="menu-btn" onclick="showSection('forms', this)">Evaluation Forms</button>
+    <button class="menu-btn" onclick="alert('Google Login (not functional in demo)')">Login with Google</button>
+  </nav>
+  <main class="main-content">
+    <section id="home" class="active">
+      <h1>Welcome!</h1>
+      <p>This is the official Document Submission & Approval Portal.<br>
+      Please login with your Gmail account to continue.</p>
+    </section>
+    <section id="upload">
+      <h1>Upload Document for Printing</h1>
+      <form>
+        <input type="file" accept=".pdf,.docx,.pptx,.xlsx,image/*" />
+        <button type="submit">Upload</button>
+      </form>
+      <small>Supported: PDF, Word, PowerPoint, Excel, Images</small>
+    </section>
+    <section id="approvals">
+      <h1>Pending Approvals</h1>
+      <div>
+        <p><b>Document:</b> sample-doc.pdf <br>
+        <b>Uploaded by:</b> John Doe 
+        <button>Approve</button>
+        <button>Reject</button></p>
+      </div>
+    </section>
+    <section id="memos">
+      <h1>Memo Board</h1>
+      <div class="memo">Staff meeting at 3PM today.</div>
+      <div class="memo">Quarterly reports are due Friday.</div>
+      <form>
+        <textarea placeholder="Write a new memo..."></textarea>
+        <button type="submit">Post</button>
+      </form>
+    </section>
+    <section id="forms">
+      <h1>Evaluation Forms</h1>
+      <div class="form-switcher">
+        <button onclick="showForm('manager', this)" class="active">Manager Evaluation</button>
+        <button onclick="showForm('teacher', this)">Teacher Form</button>
+      </div>
+      <div id="form-area" style="margin-top:10px;"></div>
+    </section>
+  </main>
+</div>
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if(id === "forms") showForm('manager', document.querySelector('.form-switcher button'));
+  }
+  function showForm(type, btn) {
+    const area = document.getElementById('form-area');
+    document.querySelectorAll('.form-switcher button').forEach(b=>b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    if(type === 'manager') {
+      area.innerHTML = `
+        <b>Manager Evaluation Form</b><br>
+        <label>Teacher Name: <input type="text"></label><br>
+        <label>Performance:
+          <select>
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Needs Improvement</option>
+          </select>
+        </label><br>
+        <label>Comments:<br>
+          <textarea rows="3"></textarea>
+        </label><br>
+        <button>Submit</button>
+      `;
+    } else {
+      area.innerHTML = `
+        <b>Teacher Self-Report</b><br>
+        <label>Subject: <input type="text"></label><br>
+        <label>Highlights this month:<br>
+          <textarea rows="3"></textarea>
+        </label><br>
+        <button>Submit</button>
+      `;
+    }
+  }
+  // Initialize forms section with manager form by default
+  if(document.getElementById('forms').classList.contains('active')) showForm('manager', document.querySelector('.form-switcher button'));
+</script>
+</body>
+</html>
